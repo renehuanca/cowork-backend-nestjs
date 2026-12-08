@@ -23,12 +23,12 @@ export class User {
   @Column({ type: 'varchar', nullable: true })
   resetTokenHash: string | null;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   resetTokenExpires: Date | null;
 
   @Column({ type: 'int', default: 0 })
   failedLoginAttempts: number;
 
-  @Column({ type: 'timestamp', nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   lockUntil: Date | null;
 }
