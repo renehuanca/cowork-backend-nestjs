@@ -14,12 +14,10 @@ import { AuthModule } from './auth/auth.module.js';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        type: 'mysql',
-        host: config.get<string>('DB_HOST', 'localhost'),
-        port: Number(config.get<string>('DB_PORT', '3306')),
-        username: config.get<string>('DB_USER', 'root'),
-        password: config.get<string>('DB_PASSWORD', 'password'),
-        database: config.get<string>('DB_NAME', 'cowork'),
+        type: 'postgres',
+        url: config.get<string>('DATABASE_URL'),
+        ssl: { rejectUnauthorized: false },
+        uuidExtension: 'pgcrypto',
         autoLoadEntities: true,
         synchronize: config.get('NODE_ENV') !== 'production',
       }),
