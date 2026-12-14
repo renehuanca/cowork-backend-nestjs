@@ -10,7 +10,7 @@ import { AppModule } from './app.module.js';
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  app.enableCors({ origin: 'http://localhost:5173' });
+  app.enableCors({origin: (process.env.FRONT_URL ?? "http://localhost:5173").split(",").map((u) => u.trim()) });
   app.setGlobalPrefix('api');
   mkdirSync(join(process.cwd(), 'uploads', 'spaces'), { recursive: true });
   app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads/' });
