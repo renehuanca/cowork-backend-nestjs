@@ -14,7 +14,7 @@ import { AuthModule } from './auth/auth.module.js';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        type: 'mysql',
+        type: 'postgres',
         host: config.get<string>('DB_HOST', 'localhost'),
         port: Number(config.get<string>('DB_PORT', '3306')),
         username: config.get<string>('DB_USER', 'root'),
