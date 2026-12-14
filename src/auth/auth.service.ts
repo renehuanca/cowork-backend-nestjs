@@ -18,7 +18,7 @@ import { ResetPasswordDto } from './dto/reset-password.dto.js';
 import { AccessLog } from './entities/access-log.entity.js';
 import { User } from './entities/user.entity.js';
 import { assertStrongEnoughPassword, getPasswordStrength } from './password-strength.js';
-import { TurnstileService } from './turnstile.service.js';
+import { RecaptchaService } from './recaptcha.service.js';
 
 const MAX_LOGIN_ATTEMPTS = 3;
 const LOCK_MINUTES = 15;
@@ -34,7 +34,7 @@ export class AuthService implements OnModuleInit {
     private readonly logsRepo: Repository<AccessLog>,
     private readonly jwtService: JwtService,
     private readonly config: ConfigService,
-    private readonly turnstile: TurnstileService,
+    private readonly recaptcha: RecaptchaService,
   ) {}
 
   async onModuleInit() {
@@ -82,7 +82,7 @@ export class AuthService implements OnModuleInit {
   }
 
   async login(dto: LoginDto, ip: string, userAgent: string) {
-    await this.turnstile.verify(dto.captchaToken);
+    await this.recaptcha.verify(dto.captchaToken);
 
     const email = this.normalizeEmail(dto.email);
     const user = await this.usersRepo.findOne({ where: { email } });
@@ -153,7 +153,7 @@ export class AuthService implements OnModuleInit {
   }
 
   async forgotPassword(dto: ForgotPasswordDto) {
-    await this.turnstile.verify(dto.captchaToken);
+    await this.recaptcha.verify(dto.captchaToken);
 
     const email = this.normalizeEmail(dto.email);
     const user = await this.usersRepo.findOne({ where: { email } });
@@ -206,7 +206,7 @@ export class AuthService implements OnModuleInit {
   }
 
   async resetPassword(dto: ResetPasswordDto) {
-    await this.turnstile.verify(dto.captchaToken);
+    await this.recaptcha.verify(dto.captchaToken);
     assertStrongEnoughPassword(dto.newPassword);
 
     const tokenHash = this.hashToken(dto.token);

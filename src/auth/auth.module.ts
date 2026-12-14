@@ -9,7 +9,7 @@ import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
 import { JwtStrategy } from './jwt.strategy.js';
 import { RolesGuard } from './roles.guard.js';
-import { TurnstileService } from './turnstile.service.js';
+import { RecaptchaService } from './recaptcha.service.js';
 import { UsersController } from './users.controller.js';
 import { UsersService } from './users.service.js';
 
@@ -26,6 +26,6 @@ import { UsersService } from './users.service.js';
     }),
   ],
   controllers: [AuthController, UsersController],
-  providers: [AuthService, UsersService, JwtStrategy, RolesGuard, TurnstileService],
+  providers: [AuthService, UsersService, JwtStrategy, RolesGuard, RecaptchaService],
 })
 export class AuthModule {}
