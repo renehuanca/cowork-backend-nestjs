@@ -20,6 +20,9 @@ import { AuthModule } from './auth/auth.module.js';
         username: config.get<string>('DB_USER', 'root'),
         password: config.get<string>('DB_PASSWORD', 'password'),
         database: config.get<string>('DB_NAME', 'cowork'),
+        extra: {
+          allowPublicKeyRetrieval: true,
+        },
         autoLoadEntities: true,
         synchronize: config.get('NODE_ENV') !== 'production',
       }),
