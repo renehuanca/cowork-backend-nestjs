@@ -53,7 +53,7 @@ export class UsersService {
     return { ...this.publicUser(user), strength: getPasswordStrength(dto.password) };
   }
 
-  async update(id: string, dto: UpdateUserDto) {
+  async update(id: number, dto: UpdateUserDto) {
     const user = await this.usersRepo.findOne({ where: { id } });
     if (!user) throw new NotFoundException('Usuario no encontrado');
 
@@ -84,7 +84,7 @@ export class UsersService {
     return this.publicUser(user);
   }
 
-  async remove(id: string, currentUserId: string) {
+  async remove(id: number, currentUserId: number) {
     if (id === currentUserId) {
       throw new BadRequestException('No puedes eliminar tu propia cuenta');
     }
@@ -97,7 +97,7 @@ export class UsersService {
     return { deleted: true };
   }
 
-  private async ensureAnotherAdmin(excludeId: string) {
+  private async ensureAnotherAdmin(excludeId: number) {
     const others = await this.usersRepo.count({
       where: { role: 'ADMIN', id: Not(excludeId) },
     });

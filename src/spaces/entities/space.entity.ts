@@ -7,8 +7,8 @@ const decimalToNumber = {
 
 @Entity()
 export class Space {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
+  @PrimaryGeneratedColumn()
+  id: number;
 
   @Column()
   name: string;

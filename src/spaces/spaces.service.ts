@@ -25,23 +25,23 @@ export class SpacesService {
     return this.spacesRepo.find();
   }
 
-  async findOne(id: string) {
+  async findOne(id: number) {
     const space = await this.spacesRepo.findOne({ where: { id } });
     if (!space) throw new NotFoundException('Espacio no encontrado');
     return space;
   }
 
-  findOneIncludingDeleted(id: string) {
+  findOneIncludingDeleted(id: number) {
     return this.spacesRepo.findOne({ where: { id }, withDeleted: true });
   }
 
-  async update(id: string, updateSpaceDto: UpdateSpaceDto) {
+  async update(id: number, updateSpaceDto: UpdateSpaceDto) {
     const space = await this.findOne(id);
     Object.assign(space, updateSpaceDto);
     return this.spacesRepo.save(space);
   }
 
-  async remove(id: string) {
+  async remove(id: number) {
     await this.findOne(id);
     await this.spacesRepo.softDelete(id);
     return { deleted: true };

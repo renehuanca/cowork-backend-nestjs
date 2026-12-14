@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Req,
@@ -37,14 +38,14 @@ export class UsersController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdateUserDto) {
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateUserDto) {
     return this.usersService.update(id, dto);
   }
 
   @Delete(':id')
   remove(
-    @Param('id') id: string,
-    @Req() req: Request & { user: { id: string } },
+    @Param('id', ParseIntPipe) id: number,
+    @Req() req: Request & { user: { id: number } },
   ) {
     return this.usersService.remove(id, req.user.id);
   }

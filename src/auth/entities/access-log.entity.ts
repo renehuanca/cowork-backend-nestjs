@@ -2,11 +2,11 @@ import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeor
 
 @Entity()
 export class AccessLog {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
+  @PrimaryGeneratedColumn()
+  id: number;
 
-  @Column({ type: 'varchar', nullable: true })
-  userId: string | null;
+  @Column({ type: 'int', nullable: true })
+  userId: number | null;
 
   @Column()
   email: string;

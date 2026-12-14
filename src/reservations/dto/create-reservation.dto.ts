@@ -1,3 +1,4 @@
+import { Type } from 'class-transformer';
 import {
   IsEmail,
   IsInt,
@@ -10,8 +11,9 @@ import {
 
 export class CreateReservationDto {
   @IsOptional()
-  @IsString()
-  clientId?: string;
+  @IsInt()
+  @Type(() => Number)
+  clientId?: number;
 
   @ValidateIf((o) => !o.clientId)
   @IsString()
@@ -27,9 +29,9 @@ export class CreateReservationDto {
   @IsNotEmpty()
   phone?: string;
 
-  @IsString()
-  @IsNotEmpty()
-  spaceId: string;
+  @IsInt()
+  @Type(() => Number)
+  spaceId: number;
 
   @IsString()
   @IsNotEmpty()

@@ -68,7 +68,7 @@ export class AuthService implements OnModuleInit {
   }
 
   private async logAccess(data: {
-    userId: string | null;
+    userId: number | null;
     email: string;
     ip: string;
     event: 'INGRESO' | 'SALIDA' | 'FALLIDO';
@@ -141,7 +141,7 @@ export class AuthService implements OnModuleInit {
     };
   }
 
-  async logout(user: { id: string; email: string }, ip: string, userAgent: string) {
+  async logout(user: { id: number; email: string }, ip: string, userAgent: string) {
     await this.logAccess({
       userId: user.id,
       email: user.email,

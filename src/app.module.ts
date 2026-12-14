@@ -16,13 +16,10 @@ import { AuthModule } from './auth/auth.module.js';
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
         host: config.get<string>('DB_HOST', 'localhost'),
-        port: Number(config.get<string>('DB_PORT', '3306')),
-        username: config.get<string>('DB_USER', 'root'),
+        port: Number(config.get<string>('DB_PORT', '5432')),
+        username: config.get<string>('DB_USER', 'postgres'),
         password: config.get<string>('DB_PASSWORD', 'password'),
         database: config.get<string>('DB_NAME', 'cowork'),
-        extra: {
-          allowPublicKeyRetrieval: true,
-        },
         autoLoadEntities: true,
         synchronize: config.get('NODE_ENV') !== 'production',
       }),

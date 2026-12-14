@@ -9,14 +9,14 @@ const decimalToNumber = {
 
 @Entity()
 export class Reservation {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
+  @PrimaryGeneratedColumn()
+  id: number;
 
   @Column()
-  clientId: string;
+  clientId: number;
 
   @Column()
-  spaceId: string;
+  spaceId: number;
 
   @Column()
   date: string;

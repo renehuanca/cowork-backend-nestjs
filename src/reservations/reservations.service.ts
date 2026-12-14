@@ -89,7 +89,7 @@ export class ReservationsService {
     );
   }
 
-  async findOne(id: string) {
+  async findOne(id: number) {
     const reservation = await this.reservationsRepo.findOne({
       where: { id },
     });
@@ -114,7 +114,7 @@ export class ReservationsService {
     );
   }
 
-  async update(id: string, dto: UpdateReservationDto) {
+  async update(id: number, dto: UpdateReservationDto) {
     const reservation = await this.findOne(id);
     Object.assign(reservation, dto);
 
@@ -136,7 +136,7 @@ export class ReservationsService {
     return this.reservationsRepo.save(reservation);
   }
 
-  async remove(id: string) {
+  async remove(id: number) {
     await this.findOne(id);
     await this.reservationsRepo.softDelete(id);
     return { deleted: true };

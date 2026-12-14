@@ -31,7 +31,7 @@ export class AuthController {
   @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
   @Post('logout')
-  logout(@Req() req: Request & { user: { id: string; email: string } }) {
+  logout(@Req() req: Request & { user: { id: number; email: string } }) {
     const ip = req.ip || req.socket.remoteAddress || 'unknown';
     const userAgent = String(req.headers['user-agent'] || 'unknown');
     return this.authService.logout(req.user, ip, userAgent);

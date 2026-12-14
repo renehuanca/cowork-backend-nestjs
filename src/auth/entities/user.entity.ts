@@ -5,8 +5,8 @@ export type UserRole = (typeof USER_ROLES)[number];
 
 @Entity('users')
 export class User {
-  @PrimaryGeneratedColumn('uuid')
-  id: string;
+  @PrimaryGeneratedColumn()
+  id: number;
 
   @Column()
   name: string;
@@ -23,12 +23,12 @@ export class User {
   @Column({ type: 'varchar', nullable: true })
   resetTokenHash: string | null;
 
-  @Column({ type: 'datetime', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true })
   resetTokenExpires: Date | null;
 
   @Column({ type: 'int', default: 0 })
   failedLoginAttempts: number;
 
-  @Column({ type: 'datetime', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true })
   lockUntil: Date | null;
 }

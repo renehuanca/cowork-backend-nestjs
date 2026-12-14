@@ -45,13 +45,13 @@ export class ClientsService {
     return this.clientsRepo.find();
   }
 
-  async findOne(id: string) {
+  async findOne(id: number) {
     const client = await this.clientsRepo.findOne({ where: { id } });
     if (!client) throw new NotFoundException('Cliente no encontrado');
     return client;
   }
 
-  findOneIncludingDeleted(id: string) {
+  findOneIncludingDeleted(id: number) {
     return this.clientsRepo.findOne({ where: { id }, withDeleted: true });
   }
 
@@ -75,13 +75,13 @@ export class ClientsService {
     return this.clientsRepo.save(client);
   }
 
-  async remove(id: string) {
+  async remove(id: number) {
     await this.findOne(id);
     await this.clientsRepo.softDelete(id);
     return { deleted: true };
   }
 
-  async update(id: string, updateClientDto: UpdateClientDto) {
+  async update(id: number, updateClientDto: UpdateClientDto) {
     const client = await this.findOne(id);
 
     if (updateClientDto.email) {
