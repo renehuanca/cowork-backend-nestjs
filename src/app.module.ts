@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { SpacesModule } from './spaces/spaces.module.js';
+import { StorageModule } from './storage/storage.module.js';
 import { ClientsModule } from './clients/clients.module.js';
 import { ReservationsModule } from './reservations/reservations.module.js';
 import { AuthModule } from './auth/auth.module.js';
@@ -31,6 +32,7 @@ import { AuthModule } from './auth/auth.module.js';
         };
       },
     }),
+    StorageModule,
     SpacesModule,
     ClientsModule,
     ReservationsModule,

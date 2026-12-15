@@ -3,8 +3,6 @@ import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { apiReference } from '@scalar/nestjs-api-reference';
-import { mkdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
@@ -12,8 +10,8 @@ async function bootstrap() {
 
   app.enableCors({origin: (process.env.FRONT_URL ?? "http://localhost:5173").split(",").map((u) => u.trim()) });
   app.setGlobalPrefix('api');
-  mkdirSync(join(process.cwd(), 'uploads', 'spaces'), { recursive: true });
-  app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads/' });
+  // Render/Vercel están detrás de un proxy: confía en X-Forwarded-* para IP y protocolo.
+  app.set('trust proxy', 1);
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { CloudinaryService, publicIdFromUrl } from '../storage/cloudinary.service.js';
 import { CreateSpaceDto } from './dto/create-space.dto.js';
 import { UpdateSpaceDto } from './dto/update-space.dto.js';
 import { Space } from './entities/space.entity.js';
@@ -10,6 +11,7 @@ export class SpacesService {
   constructor(
     @InjectRepository(Space)
     private readonly spacesRepo: Repository<Space>,
+    private readonly cloudinary: CloudinaryService,
   ) {}
 
   async create(createSpaceDto: CreateSpaceDto) {
@@ -42,7 +44,11 @@ export class SpacesService {
   }
 
   async remove(id: number) {
-    await this.findOne(id);
+    const space = await this.findOne(id);
+
+    const publicId = publicIdFromUrl(space.image);
+    if (publicId) await this.cloudinary.deleteImage(publicId);
+
     await this.spacesRepo.softDelete(id);
     return { deleted: true };
   }

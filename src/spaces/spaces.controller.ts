@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -7,24 +8,24 @@ import {
   ParseIntPipe,
   Patch,
   Post,
-  Req,
   UploadedFile,
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import type { Request } from 'express';
 import multer from 'multer';
-import { randomUUID } from 'node:crypto';
-import { extname } from 'node:path';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { CloudinaryService } from '../storage/cloudinary.service.js';
 import { CreateSpaceDto } from './dto/create-space.dto.js';
 import { UpdateSpaceDto } from './dto/update-space.dto.js';
 import { SpacesService } from './spaces.service.js';
 
 @Controller('spaces')
 export class SpacesController {
-  constructor(private readonly spacesService: SpacesService) {}
+  constructor(
+    private readonly spacesService: SpacesService,
+    private readonly cloudinary: CloudinaryService,
+  ) {}
 
   @UseGuards(JwtAuthGuard)
   @Post()
@@ -36,21 +37,22 @@ export class SpacesController {
   @Post('image')
   @UseInterceptors(
     FileInterceptor('file', {
-      storage: multer.diskStorage({
-        destination: 'uploads/spaces',
-        filename: (_req, file, done) =>
-          done(null, randomUUID() + extname(file.originalname)),
-      }),
+      storage: multer.memoryStorage(),
       limits: { fileSize: 5 * 1024 * 1024 },
+      fileFilter: (_req, file, done) => {
+        if (!file.mimetype.startsWith('image/')) {
+          done(new BadRequestException('El archivo debe ser una imagen'), false);
+          return;
+        }
+        done(null, true);
+      },
     }),
   )
-  uploadImage(
-    @UploadedFile() file: Express.Multer.File,
-    @Req() request: Request,
-  ) {
-    return {
-      url: `${request.protocol}://${request.get('host')}/uploads/spaces/${file.filename}`,
-    };
+  async uploadImage(@UploadedFile() file?: Express.Multer.File) {
+    if (!file) throw new BadRequestException('No se recibió ningún archivo');
+
+    const image = await this.cloudinary.uploadImage(file.buffer);
+    return { url: image.url, publicId: image.publicId };
   }
 
   @Get()
