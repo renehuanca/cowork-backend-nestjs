@@ -16,18 +16,36 @@ interface RecaptchaVerifyResponse {
 @Injectable()
 export class RecaptchaService {
   private readonly logger = new Logger(RecaptchaService.name);
+  private warnedDisabled = false;
 
   constructor(private readonly config: ConfigService) {}
 
-  async verify(token: string) {
-    const secret = this.config.get<string>('RECAPTCHA_SECRET_KEY');
+  /**
+   * Indica si la verificación está activa.
+   * Se desactiva con CAPTCHA_ENABLED=false o si no hay RECAPTCHA_SECRET_KEY.
+   */
+  private isEnabled(): boolean {
+    if (this.config.get<string>('CAPTCHA_ENABLED', 'true') !== 'true') {
+      return false;
+    }
 
-    // Modo demo: si no hay secret configurado, no bloquea.
-    if (!secret) {
-      this.logger.warn(
-        'RECAPTCHA_SECRET_KEY no configurado: se omite la verificación del CAPTCHA.',
-      );
+    return Boolean(this.config.get<string>('RECAPTCHA_SECRET_KEY'));
+  }
+
+  async verify(token?: string) {
+    // Modo demo/desarrollo: CAPTCHA desactivado o sin secret configurado.
+    if (!this.isEnabled()) {
+      if (!this.warnedDisabled) {
+        this.warnedDisabled = true;
+        this.logger.warn(
+          'CAPTCHA desactivado (CAPTCHA_ENABLED=false o sin RECAPTCHA_SECRET_KEY): se omite la verificación.',
+        );
+      }
       return;
+    }
+
+    if (!token) {
+      throw new BadRequestException('CAPTCHA inválido. Intenta de nuevo.');
     }
 
     try {
@@ -36,7 +54,10 @@ export class RecaptchaService {
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({ secret, response: token }),
+          body: new URLSearchParams({
+            secret: this.config.get<string>('RECAPTCHA_SECRET_KEY')!,
+            response: token,
+          }),
         },
       );
 

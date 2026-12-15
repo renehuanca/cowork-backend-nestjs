@@ -1,5 +1,5 @@
-import { IsNotEmpty, IsString, MinLength } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { IsNotEmpty, IsOptional, IsString, MinLength } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class ResetPasswordDto {
   @ApiProperty()
@@ -12,8 +12,10 @@ export class ResetPasswordDto {
   @MinLength(8)
   newPassword: string;
 
-  @ApiProperty()
+  @ApiPropertyOptional({
+    description: 'Token de reCAPTCHA. Opcional si CAPTCHA_ENABLED=false.',
+  })
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  captchaToken: string;
+  captchaToken?: string;
 }

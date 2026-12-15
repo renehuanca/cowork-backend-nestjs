@@ -1,5 +1,5 @@
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { IsEmail, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class LoginDto {
   @ApiProperty({ example: 'admin@gmail.com' })
@@ -11,8 +11,11 @@ export class LoginDto {
   @IsNotEmpty()
   password: string;
 
-  @ApiProperty({ example: 'captcha-token' })
+  @ApiPropertyOptional({
+    example: 'captcha-token',
+    description: 'Token de reCAPTCHA. Opcional si CAPTCHA_ENABLED=false.',
+  })
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  captchaToken: string;
+  captchaToken?: string;
 }

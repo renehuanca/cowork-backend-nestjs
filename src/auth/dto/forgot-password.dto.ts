@@ -1,13 +1,15 @@
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+import { IsEmail, IsOptional, IsString } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class ForgotPasswordDto {
   @ApiProperty({ example: 'admin@gmail.com' })
   @IsEmail()
   email: string;
 
-  @ApiProperty()
+  @ApiPropertyOptional({
+    description: 'Token de reCAPTCHA. Opcional si CAPTCHA_ENABLED=false.',
+  })
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  captchaToken: string;
+  captchaToken?: string;
 }
