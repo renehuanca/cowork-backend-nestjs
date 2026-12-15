@@ -19,4 +19,14 @@ describe('AppController', () => {
       expect(appController.getHello()).toBe('Hello World!');
     });
   });
+
+  describe('health', () => {
+    it('should report ok with uptime and timestamp', () => {
+      const report = appController.health();
+
+      expect(report.status).toBe('ok');
+      expect(report.uptime).toBeTypeOf('number');
+      expect(Number.isNaN(Date.parse(report.timestamp))).toBe(false);
+    });
+  });
 });
